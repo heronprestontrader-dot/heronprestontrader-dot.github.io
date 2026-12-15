@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мысли Спекулянта — уровни BTC и ETH</title>
+<meta name="description" content="Графики BTC и ETH, ключевые уровни, разбор рынка и важные новости крипты. Бесплатный Telegram-канал «Мысли Спекулянта».">
+<meta property="og:title" content="МЫСЛИ СПЕКУЛЯНТА — готов к старту? Поехали!">
+<meta property="og:description" content="Разбор BTC, ETH и альтов, уровни, сценарии и новости. Бесплатно в Telegram.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mysli-spekulyanta.pages.dev/avatar.jpg">
+<link rel="icon" href="/avatar.jpg">
+<meta name="theme-color" content="#05070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@1,800;1,900&family=Fira+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+
+<!-- META PIXEL (meme, shared with herosimatr; content_name=mysli_ua) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1397193565618073');
+fbq('track', 'PageView');
+</script>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07090c;--bg2:#0d1117;--card:#11161d;--card2:#18202a;--line:#1f2731;--line2:#2a3542;--teal:#16e5e2;--f1:#e8202f;
+  --text:#f4f6f8;--muted:#9aa7b4;--dim:#7c8998;
+  --green:#22e39a;--green-d:#0d7a52;--red:#ff4d63;--gold:#f7c548;--blue:#4c8dff;--tg:#2aabee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Fira Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+h1,h2,h3{font-family:"Fira Sans",sans-serif;letter-spacing:-.025em;line-height:1.05}
+.up{color:var(--green)}.down{color:var(--red)}
+
+/* ===== background ===== */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg .grid{position:absolute;inset:0;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%);opacity:.5}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 18s ease-in-out infinite}
+.orb.a{width:520px;height:520px;background:#0f8d5f;top:-180px;right:-120px}
+.orb.b{width:420px;height:420px;background:#1b3f8f;top:380px;left:-200px;animation-delay:-6s;opacity:.35}
+.orb.c{width:300px;height:300px;background:#8a6a10;top:1200px;right:-100px;animation-delay:-12s;opacity:.25}
+@keyframes float{50%{transform:translate(40px,60px) scale(1.1)}}
+.noise{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== ticker ===== */
+.ticker{border-bottom:1px solid var(--line);background:rgba(5,7,10,.75);backdrop-filter:blur(10px);overflow:hidden;white-space:nowrap;font-size:12.5px;position:relative;z-index:5}
+.ticker-track{display:inline-flex;gap:40px;padding:9px 0;animation:scroll 50s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tk{display:inline-flex;gap:8px;color:var(--muted)}
+.tk b{color:var(--text);font-weight:500}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ===== nav ===== */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:"Fira Sans";font-weight:700;letter-spacing:.08em;font-size:15px}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green-d));display:grid;place-items:center;box-shadow:0 0 24px -4px rgba(34,227,154,.6)}
+.mark svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;border-radius:14px;transition:.2s;position:relative}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-ghost{padding:10px 16px;font-size:14px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--tg);color:#fff}
+.btn-main{padding:18px 30px;font-size:17px;color:#fff;background:linear-gradient(135deg,#2aabee,#1d8fd1);box-shadow:0 12px 40px -12px rgba(42,171,238,.75),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+.btn-main::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 18px 50px -12px rgba(42,171,238,.9)}
+
+/* ===== hero ===== */
+.hero{padding:44px 0 30px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--green);background:rgba(34,227,154,.07);border:1px solid rgba(34,227,154,.25);padding:7px 14px;border-radius:99px;margin-bottom:26px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,227,154,.7)}70%{box-shadow:0 0 0 9px rgba(34,227,154,0)}100%{box-shadow:0 0 0 0 rgba(34,227,154,0)}}
+h1{font-size:clamp(42px,7.4vw,92px);font-weight:700;max-width:980px;margin:0 auto}
+h1 .grad{background:linear-gradient(90deg,var(--green),#7cf5c7 40%,var(--tg));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);margin:24px auto 34px;max-width:640px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:center}
+.free{font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.free span::before{content:"✓ ";color:var(--green)}
+
+/* ===== terminal ===== */
+.terminal{margin:56px auto 0;background:linear-gradient(180deg,rgba(18,25,37,.92),rgba(10,14,20,.95));border:1px solid var(--line2);border-radius:24px;overflow:hidden;box-shadow:0 50px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(34,227,154,.05),0 0 80px -20px rgba(34,227,154,.18);text-align:left;position:relative}
+.term-bar{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lights{display:flex;gap:7px}.lights i{width:11px;height:11px;border-radius:50%;background:#2a3343}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);transition:.15s;font-family:"JetBrains Mono"}
+.seg button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.seg button.on.coin{color:var(--gold)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--green);font-family:"JetBrains Mono"}
+.term-body{display:grid;grid-template-columns:1fr 290px}
+.chart-area{position:relative;border-right:1px solid var(--line);min-width:0}
+.quote{display:flex;align-items:baseline;gap:14px;padding:18px 20px 0;flex-wrap:wrap}
+.quote .sym{font-family:"Fira Sans";font-weight:700;font-size:15px;color:var(--muted)}
+.quote .px{font-family:"JetBrains Mono";font-size:clamp(28px,4vw,38px);font-weight:700;transition:color .4s}
+.quote .px.flash-up{color:var(--green)}.quote .px.flash-down{color:var(--red)}
+.quote .chg{font-family:"JetBrains Mono";font-size:15px;font-weight:500;padding:3px 9px;border-radius:7px}
+.chg.up{background:rgba(34,227,154,.1)}.chg.down{background:rgba(255,77,99,.1)}
+#chart{height:420px;width:100%}
+.chart-msg{position:absolute;inset:80px 0 0;display:grid;place-items:center;color:var(--muted);font-size:14px;pointer-events:none}
+.watermark{position:absolute;left:22px;bottom:40px;font-family:"Fira Sans";font-weight:700;letter-spacing:.1em;font-size:12px;color:rgba(255,255,255,.08);pointer-events:none}
+
+.side{padding:18px;display:flex;flex-direction:column;gap:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.st small{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.st b{font-family:"JetBrains Mono";font-size:14px;font-weight:500}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h4{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.lvl{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono";font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lvl:last-child{border:0}
+.lvl span:first-child{color:var(--muted);font-family:"Fira Sans";font-size:12.5px;display:flex;align-items:center;gap:7px}
+.lvl i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.gauge{display:flex;flex-direction:column;align-items:center}
+.gauge svg{width:100%;max-width:200px}
+.g-val{font-family:"JetBrains Mono";font-size:26px;font-weight:700;margin-top:-34px}
+.g-lbl{font-size:13px;color:var(--muted)}
+.side .btn-main{padding:14px;font-size:15px;width:100%;margin-top:auto}
+
+/* ===== proof strip ===== */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.strip div{background:var(--bg2);padding:22px 20px;text-align:center}
+.strip b{display:block;font-family:"Fira Sans";font-size:26px;font-weight:700}
+.strip span{font-size:13px;color:var(--muted)}
+
+/* ===== sections ===== */
+section{padding:100px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head.c{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h2{font-size:clamp(32px,4.6vw,54px);font-weight:700}
+.sec-head p{color:var(--muted);margin-top:16px;font-size:17px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:.25s}
+.cell:hover{border-color:rgba(34,227,154,.4)}
+.cell.w3{grid-column:span 3}.cell.w2{grid-column:span 2}.cell.w4{grid-column:span 4}
+.cell h3{font-size:22px;margin:16px 0 8px}
+.cell p{color:var(--muted);font-size:15px;max-width:440px}
+.ico{width:46px;height:46px;border-radius:13px;background:rgba(34,227,154,.09);border:1px solid rgba(34,227,154,.2);display:grid;place-items:center;color:var(--green)}
+.ico svg{width:22px;height:22px}
+.mini{margin-top:22px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;font-family:"JetBrains Mono";font-size:12.5px}
+.mini .row{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
+.mini .row b{font-weight:500;color:var(--text)}
+.spark{margin-top:20px;height:90px}
+.news-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.news-row:first-of-type{border:0}
+.tag{flex:none;font-family:"JetBrains Mono";font-size:10.5px;padding:3px 7px;border-radius:5px;font-weight:700}
+.tag.bull{background:rgba(34,227,154,.12);color:var(--green)}.tag.bear{background:rgba(255,77,99,.12);color:var(--red)}.tag.neu{background:rgba(247,197,72,.12);color:var(--gold)}
+
+/* feed */
+.feed-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.phone{max-width:390px;margin:0 auto;background:#0b1118;border:1px solid var(--line2);border-radius:38px;padding:12px;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 60px -20px rgba(42,171,238,.25)}
+.phone-in{border-radius:28px;overflow:hidden;background:#0e1621}
+.tg-head{display:flex;align-items:center;gap:11px;padding:14px 16px;background:#17212b}
+.tg-head .mark{width:38px;height:38px;border-radius:50%}
+.tg-head b{font-size:15px;display:block}.tg-head small{font-size:12px;color:#6d7f8f}
+.tg-body{padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:#0e1621 radial-gradient(circle at 30% 20%,rgba(42,171,238,.06),transparent 60%);height:520px;overflow:hidden;position:relative}
+.tg-body::after{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#0e1621,transparent);pointer-events:none}
+.msg{background:#182533;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:13.5px;max-width:92%;animation:msgIn .5s both}
+.msg b.t{display:block;color:var(--tg);font-size:13px;margin-bottom:4px}
+.msg .m{color:#c9d4de}
+.msg .meta{text-align:right;font-size:11px;color:#6d7f8f;margin-top:5px}
+.msg .mchart{height:70px;border-radius:9px;background:#0e1621;margin:8px 0;overflow:hidden}
+.msg .mchart svg{width:100%;height:100%}
+@keyframes msgIn{from{opacity:0;transform:translateY(16px)}}
+.sample{font-size:12px;color:var(--dim);text-align:center;margin-top:12px}
+
+.checklist{list-style:none;display:grid;gap:16px;margin-top:28px}
+.checklist li{display:flex;gap:14px;font-size:16px}
+.checklist li span{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(34,227,154,.12);color:var(--green);display:grid;place-items:center;font-weight:700;font-size:14px}
+.checklist li small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{border-radius:22px;padding:32px;border:1px solid var(--line);background:var(--bg2)}
+.col.good{background:linear-gradient(180deg,rgba(34,227,154,.09),var(--card) 60%);border-color:rgba(34,227,154,.35);box-shadow:0 0 60px -30px rgba(34,227,154,.5)}
+.col h3{font-size:21px;margin-bottom:20px}
+.col ul{list-style:none;display:grid;gap:14px}
+.col li{display:flex;gap:12px;font-size:15.5px;color:var(--muted)}
+.col.good li{color:var(--text)}
+.col li span{flex:none;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.col.bad li span{background:rgba(255,77,99,.12);color:var(--red)}
+.col.good li span{background:rgba(34,227,154,.15);color:var(--green)}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:17.5px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--green);font-size:24px;line-height:1;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:15.5px}
+
+/* final */
+.final{position:relative;text-align:center;border-radius:32px;padding:80px 24px;overflow:hidden;border:1px solid var(--line2);background:var(--card)}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,rgba(34,227,154,.22),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(42,171,238,.18),transparent 70%)}
+.final svg.bgc{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%;opacity:.25}
+.final>*{position:relative}
+.final h2{max-width:720px;margin:0 auto}
+.final p{color:var(--muted);margin:18px auto 34px;max-width:500px;font-size:17px}
+
+footer{padding:44px 0 120px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:60px}
+footer .disc{max-width:860px;margin-top:14px;opacity:.85}
+
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;transform:translateY(130%);opacity:0;visibility:hidden;transition:.35s}
+.sticky.show{transform:none;opacity:1;visibility:visible}
+.sticky .btn-main{width:100%;padding:16px}
+
+.reveal{opacity:1;transform:translateY(0);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .term-body{grid-template-columns:1fr}
+  .chart-area{border-right:0;border-bottom:1px solid var(--line)}
+  .side{display:grid;grid-template-columns:1fr 1fr}
+  .side .btn-main{grid-column:1/-1}
+  .side .stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+  .feed-wrap{grid-template-columns:1fr}
+  .bento .cell.w3,.bento .cell.w2,.bento .cell.w4{grid-column:span 6}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .btn-main{width:100%}
+  .nav-cta{display:none}
+  .sticky{display:block}
+  #chart{height:320px}
+  .side{grid-template-columns:1fr}
+  .side .stats{grid-template-columns:1fr 1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .live span{display:none}
+  .term-bar{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== F1 × Zoomex skin ===== */
+h1,h2,h3,.btn,.kicker,.logo,.flag,.sl span,.strip b{font-family:"Fira Sans Extra Condensed",Impact,sans-serif!important;font-style:italic;font-weight:900}
+h1,h2,h3{text-transform:uppercase;letter-spacing:-.005em;line-height:.98}
+.bg .orb.a{background:#0b7f7d}.bg .orb.b{background:#7a0f18}.bg .orb.c{background:#0b7f7d}
+.checker{height:14px;background:repeating-conic-gradient(#fff 0 25%,#0b0d10 0 50%) 0 0/14px 14px;opacity:.92}
+.btn{border-radius:0;text-transform:uppercase;font-weight:900;letter-spacing:.02em;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.btn-main{background:var(--teal);color:#04110f;box-shadow:none;padding:19px 34px}
+.btn-main:hover{box-shadow:none;filter:brightness(1.1)}
+.btn-ghost{background:#1a2129;border:0;padding:11px 22px}.btn-ghost:hover{background:#243040}
+.btn-red{background:var(--f1);color:#fff;padding:17px 32px;font-size:17px}.btn-red:hover{filter:brightness(1.1)}
+.logo{font-style:italic;font-weight:900;font-size:17px;letter-spacing:.02em}
+.logo .mark{border-radius:50%;width:42px;height:42px}
+.logo small{display:block;font-size:11px;font-style:normal;font-weight:700;color:var(--teal);letter-spacing:.08em;line-height:1.2}
+.hero{position:relative;text-align:left;padding:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;top:0;bottom:0;right:0;width:min(62vw,980px);background:url(rider.webp) 50% 22%/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,9,12,.5) 28%,rgba(7,9,12,0) 55%),linear-gradient(0deg,var(--bg) 0%,rgba(7,9,12,0) 32%)}
+.hero .wrap{position:relative;min-height:min(84vh,760px);display:flex;flex-direction:column;justify-content:center;padding-top:50px;padding-bottom:50px}
+.hero-copy{max-width:610px}
+h1{font-size:clamp(44px,7vw,88px);line-height:.93;margin:20px 0 16px;max-width:none;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+h1 em{color:var(--teal)}h1 .r{color:var(--f1)}
+.flag{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;background:var(--f1);padding:7px 18px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.flag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
+.stripes{display:flex;gap:7px;margin:0 0 18px}.stripes b{height:6px;transform:skewX(-30deg);width:90px;background:var(--f1)}.stripes b+b{width:46px;background:#fff}.stripes b+b+b{width:22px;background:var(--teal)}
+.lead{margin:0 0 24px;color:#d7dde3;max-width:560px}
+.sl{display:flex;align-items:center;gap:16px;margin:0 0 26px}
+.sl div{display:flex;gap:9px;background:#0c0f13;border:1px solid #232b35;padding:9px 12px;border-radius:30px}
+.sl s{width:19px;height:19px;border-radius:50%;background:#2a0b0b;transition:.15s}.sl s.on{background:var(--f1);box-shadow:0 0 14px 3px rgba(232,32,47,.75)}
+.sl .go s{background:#103b35;box-shadow:none}
+.sl span{font-weight:900;font-style:italic;letter-spacing:.08em;color:var(--teal);opacity:0;transform:translateX(-10px);transition:.35s}.sl .go+span{opacity:1;transform:none}
+.cta-row{justify-content:flex-start}.hero .free{justify-content:flex-start}.free span::before{color:var(--teal)}
+.terminal{border-radius:0;margin-top:0;border:1px solid var(--line2);border-top:4px solid var(--teal);box-shadow:0 40px 100px -40px #000}
+.seg,.seg button,.st,.box,.mini,.cell,.col,.strip,.ico{border-radius:0}
+.lights i,.lights i:nth-child(n){border-radius:50%;background:var(--f1)}
+.strip{border:0;gap:12px;background:none;overflow:visible}.strip div{border:1px solid var(--line);border-top:3px solid var(--f1);text-align:left}.strip div:nth-child(2){border-top-color:#fff}.strip div:nth-child(3){border-top-color:var(--teal)}
+.strip b{font-style:italic;font-weight:900;font-family:"Fira Sans"}
+section{padding:84px 0}
+.sec-head{position:relative;padding-bottom:18px;margin-bottom:34px}
+.sec-head::after{content:"";position:absolute;left:0;bottom:0;width:130px;height:5px;transform:skewX(-30deg);background:linear-gradient(90deg,var(--f1) 0 60%,#fff 60% 80%,var(--teal) 80%)}.sec-head.c::after{left:50%;margin-left:-65px}
+.kicker{color:var(--f1);font-family:"Fira Sans";font-weight:900;font-style:italic;font-size:15px;letter-spacing:.06em}
+.cell{border-top:3px solid var(--line2)}.cell:hover{border-color:var(--teal)}.cell h3{font-size:24px}
+.ico,.checklist li span,.col.good li span{background:rgba(22,229,226,.1);border-color:rgba(22,229,226,.25);color:var(--teal)}
+.checklist li span,.col li span{border-radius:0;transform:skewX(-12deg)}
+.col.good{background:linear-gradient(180deg,rgba(22,229,226,.1),var(--card) 60%);border-color:rgba(22,229,226,.4);box-shadow:none}
+.col.bad{border-top:3px solid var(--f1)}.col.good{border-top:3px solid var(--teal)}
+summary::after{color:var(--teal)}
+.partner{position:relative;border-top:4px solid var(--f1);border-bottom:1px solid var(--line);padding:84px 0;background:linear-gradient(90deg,rgba(7,9,12,.97) 0%,rgba(7,9,12,.86) 42%,rgba(7,9,12,.1) 100%),url(/track.webp) 100% 45%/cover no-repeat}
+.partner .in{max-width:600px}.partner p{color:#d7dde3;font-size:17px;margin:16px 0 24px}.partner small{display:block;color:var(--muted);font-size:13px;margin-top:16px}
+.partner h2 b{color:var(--teal)}
+.final{border:0;border-radius:0;border-top:4px solid var(--teal);padding:120px 24px;background:linear-gradient(180deg,rgba(7,9,12,.72),rgba(7,9,12,.9)),url(/car.webp) 50% 32%/cover no-repeat}
+.final::before{display:none}.final p{color:#d7dde3}
+footer{margin-top:0}
+@media (max-width:860px){
+  .hero-bg{position:relative;width:100%;height:min(104vw,430px);background-position:50% 12%}
+  .hero-bg::after{background:linear-gradient(0deg,var(--bg) 2%,rgba(7,9,12,0) 46%)}
+  .hero .wrap{min-height:0;padding-top:0;padding-bottom:34px;margin-top:-74px}
+  .partner{background:linear-gradient(180deg,rgba(7,9,12,.15) 0%,rgba(7,9,12,.96) 46%),url(/track.webp) 50% 0/auto 330px no-repeat,var(--bg);padding:215px 0 56px}
+}
+@media (max-width:640px){.btn-main{font-size:16px;padding:18px 16px}.partner .btn-red{width:100%}.final{padding:84px 18px}.sl span{font-size:14px}section{padding:58px 0}}
+/* ===== video ===== */
+.g-val{margin-top:2px;line-height:1.1}
+@media (max-width:860px){.partner{padding-top:270px!important}}
+.btn{font-size:21px}.btn-main{font-size:23px}.btn-ghost{font-size:17px}.btn-red{font-size:22px}.side .btn-main{font-size:19px}.kicker{font-size:18px}.logo{font-size:21px}.flag{font-size:16px}.sl span{font-size:20px}.cell h3,.col h3{font-size:27px}.logo small{font-family:"Fira Sans"}
+h1{font-size:clamp(58px,8.4vw,112px);line-height:.88}h2{font-size:clamp(38px,5.4vw,66px)}
+.btn-tw{background:#9146ff;color:#fff;padding:19px 28px;font-size:23px}.btn-tw:hover{filter:brightness(1.12)}
+.hero-bg{width:100%;background-image:url(/car.webp);background-position:60% 34%;opacity:.5}
+.hero-bg::after{background:linear-gradient(90deg,rgba(7,9,12,.92) 0%,rgba(7,9,12,.55) 60%,rgba(7,9,12,.35) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(7,9,12,0) 40%)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.vid{position:relative;width:min(350px,36vw);aspect-ratio:9/16;background:#000;border:3px solid var(--teal);box-shadow:0 0 70px -10px rgba(22,229,226,.6)}
+.vid video{width:100%;height:100%;display:block;object-fit:cover;cursor:pointer}
+.vid button{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;background:rgba(7,9,12,.82);border:1px solid rgba(255,255,255,.35);padding:10px 18px;font-weight:700;font-size:14px;min-height:44px}
+@media (max-width:860px){.hero-bg{position:absolute;inset:0;width:100%;height:auto;background-position:50% 0}.hero-bg::after{background:linear-gradient(180deg,rgba(7,9,12,.5),rgba(7,9,12,.88) 45%,var(--bg))}
+.hero .wrap{grid-template-columns:1fr;margin-top:0;padding-top:30px;gap:34px}.vid{width:min(300px,78vw);margin:0 auto}}
+@media (max-width:640px){.cta-row .btn{width:100%}.btn-main,.btn-tw{font-size:22px}}
+.lang{display:flex;margin-left:auto;margin-right:16px;font-weight:700;font-size:14px}.lang a{display:grid;place-items:center;min-width:44px;min-height:40px;color:var(--muted);border:1px solid var(--line2)}.lang a.on{background:var(--teal);color:#04110f;border-color:var(--teal)}@media (max-width:640px){.lang{margin-right:0}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+
+
+<div class="bg"><div class="grid"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="noise"></div></div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track mono" id="ticker"></div></div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <div class="mark" style="background:none;padding:0;overflow:hidden"><img src="/avatar.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+      <span>МЫСЛИ СПЕКУЛЯНТА<small>× ZOOMEX</small></span>
+    </div>
+    <div class="lang"><a class="on" href="/" hreflang="ru">RU</a><a href="/ua/" hreflang="uk">UA</a></div>
+    <a class="btn btn-ghost nav-cta js-join" href="https://t.me/+W6sKZNx6eYtlMmNi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#2aabee"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      Открыть канал
+    </a>
+  </nav>
+
+</div>
+<div class="checker" aria-hidden="true"></div>
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="flag"><i></i>Партнёр канала — Zoomex</div>
+      <h1>Готов<br>к старту? <em>Поехали!</em></h1>
+      <div class="stripes" aria-hidden="true"><b></b><b></b><b></b></div>
+      <p class="lead">Торгую криптой в прямом эфире на Twitch. Разбор BTC, ETH и альтов, уровни и сценарии — бесплатно в Telegram.</p>
+      <div class="sl" aria-hidden="true"><div id="startLights"><s></s><s></s><s></s><s></s><s></s></div><span>ЗЕЛЁНЫЙ СВЕТ</span></div>
+      <div class="cta-row">
+        <a class="btn btn-main js-join" href="https://t.me/+W6sKZNx6eYtlMmNi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          Подписаться в Telegram
+        </a>
+        <a class="btn btn-tw js-tw" href="https://www.twitch.tv/spekylant" target="_blank" rel="noopener">Эфир на Twitch ›</a>
+      </div>
+      <div class="free" style="margin-top:18px"><span>4 000+ подписчиков</span><span>Без оплаты</span><span>Отписка в 1 клик</span></div>
+    </div>
+    <div class="vid"><video id="vid" poster="/poster.webp" muted loop playsinline preload="none" aria-label="Ролик Spekulyant × Zoomex"></video><button type="button" id="vidBtn">Включить звук</button></div>
+  </div>
+</header>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">01 · Телеметрия</div>
+      <h2>Рынок прямо сейчас</h2>
+    </div>
+    <!-- LIVE TERMINAL -->
+    <div class="terminal reveal" id="terminal">
+      <div class="term-bar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="seg" id="coinSeg">
+          <button class="coin on" data-sym="BTCUSDT">BTC</button>
+          <button class="coin" data-sym="ETHUSDT">ETH</button>
+        </div>
+        <div class="seg" id="tfSeg">
+          <button data-tf="15m">15m</button>
+          <button class="on" data-tf="1h">1H</button>
+          <button data-tf="4h">4H</button>
+          <button data-tf="1d">1D</button>
+        </div>
+        <div class="live"><span class="dot"></span><span>ОНЛАЙН</span></div>
+      </div>
+      <div class="term-body">
+        <div class="chart-area">
+          <div class="quote">
+            <span class="sym" id="qSym">BTC / USDT</span>
+            <span class="px" id="qPx">—</span>
+            <span class="chg" id="qChg">—</span>
+          </div>
+          <div id="chart"></div>
+          <div class="chart-msg" id="chartMsg">Загружаем данные рынка…</div>
+          <div class="watermark">МЫСЛИ СПЕКУЛЯНТА</div>
+        </div>
+        <aside class="side">
+          <div class="stats">
+            <div class="st"><small>Макс. 24 ч</small><b id="sHi">—</b></div>
+            <div class="st"><small>Мин. 24 ч</small><b id="sLo">—</b></div>
+            <div class="st"><small>Объём 24 ч</small><b id="sVol">—</b></div>
+            <div class="st"><small>Тренд</small><b id="sTrend">—</b></div>
+          </div>
+          <div class="box">
+            <h4>Ключевые уровни <span class="mono" id="lvTf">1H</span></h4>
+            <div class="lvl"><span><i style="background:var(--gold)"></i>Сопротивление</span><b id="lvR">—</b></div>
+            <div class="lvl"><span><i style="background:var(--blue)"></i>Середина</span><b id="lvM">—</b></div>
+            <div class="lvl"><span><i style="background:var(--green)"></i>Поддержка</span><b id="lvS">—</b></div>
+          </div>
+          <div class="box gauge" id="fngBox">
+            <h4 style="width:100%">Страх и жадность <span>сегодня</span></h4>
+            <svg viewBox="0 0 200 110">
+              <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#ff4d63"/><stop offset=".5" stop-color="#f7c548"/><stop offset="1" stop-color="#22e39a"/></linearGradient></defs>
+              <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#1b2430" stroke-width="14" stroke-linecap="round"/>
+              <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#fg)" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+              <g id="needle" style="transform-origin:100px 100px;transform:rotate(-90deg);transition:transform 1.4s cubic-bezier(.2,.9,.2,1)">
+                <line x1="100" y1="100" x2="100" y2="34" stroke="#eaf0f6" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <circle cx="100" cy="100" r="6" fill="#eaf0f6"/>
+            </svg>
+            <div class="g-val" id="fngVal">—</div>
+            <div class="g-lbl" id="fngLbl">Настроение рынка</div>
+          </div>
+          <a class="btn btn-main js-join" href="https://t.me/+W6sKZNx6eYtlMmNi" target="_blank" rel="noopener">Полный разбор в канале →</a>
+        </aside>
+      </div>
+    </div>
+
+    <div class="strip reveal">
+      <div><b class="mono">BTC · ETH</b><span>+ избранные альты</span></div>
+      <div><b class="mono">15m → 1D</b><span>все таймфреймы</span></div>
+      <div><b class="mono">A / B</b><span>два сценария на каждую идею</span></div>
+      <div><b class="mono">$0</b><span>подписка бесплатная</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">02 · Что в боксах</div>
+      <h2>Всё, чтобы понимать рынок. В одной ленте.</h2>
+      <p>Без 50 постов в день. Только то, что помогает принять решение.</p>
+    </div>
+    <div class="bento">
+      <div class="cell w4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Разбор рынка — BTC, ETH и альты</h3>
+        <p>Тренд, структура и что важно прямо сейчас — чтобы понимать движение, а не просто смотреть на него.</p>
+        <svg class="spark" viewBox="0 0 600 90" preserveAspectRatio="none" width="100%">
+          <defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22e39a" stop-opacity=".3"/><stop offset="1" stop-color="#22e39a" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 70 C40 66 60 74 90 60 S140 64 170 50 S220 58 250 44 S300 56 330 40 S380 46 410 30 S470 38 500 22 S560 24 600 12 L600 90 L0 90Z" fill="url(#sg)"/>
+          <path d="M0 70 C40 66 60 74 90 60 S140 64 170 50 S220 58 250 44 S300 56 330 40 S380 46 410 30 S470 38 500 22 S560 24 600 12" fill="none" stroke="#22e39a" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="cell w2 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>Идеи и сценарии</h3>
+        <p>У каждой идеи есть план.</p>
+        <div class="mini">
+          <div class="row">Зона входа <b>указана</b></div>
+          <div class="row">Цели <b class="up">TP1 / TP2</b></div>
+          <div class="row">Отмена <b class="down">чёткий стоп</b></div>
+        </div>
+      </div>
+      <div class="cell w3 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M16 8h4v10a2 2 0 0 1-2 2"/><path d="M8 8h4M8 12h4M8 16h2"/></svg></div>
+        <h3>Новости, которые двигают цену</h3>
+        <p>Только важное — и коротко, что это значит.</p>
+        <div style="margin-top:18px">
+          <div class="news-row"><span class="tag bull">РОСТ</span>Потоки ETF, спрос фондов и что это значит для BTC</div>
+          <div class="news-row"><span class="tag neu">МАКРО</span>ФРС, инфляция и ставки — как обычно реагирует крипта</div>
+          <div class="news-row"><span class="tag bear">РИСК</span>Разлоки, взломы и ликвидации — чего остерегаться</div>
+        </div>
+      </div>
+      <div class="cell w3 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Уровни и сценарии</h3>
+        <p>Поддержка, сопротивление и «если так — то так», чтобы движение не застало врасплох.</p>
+        <svg viewBox="0 0 400 110" style="width:100%;margin-top:18px">
+          <line x1="0" y1="22" x2="400" y2="22" stroke="#f7c548" stroke-dasharray="5 5"/>
+          <line x1="0" y1="92" x2="400" y2="92" stroke="#22e39a" stroke-dasharray="5 5"/>
+          <path d="M0 80 L40 70 L70 86 L110 60 L140 72 L180 40 L210 52 L240 30" fill="none" stroke="#eaf0f6" stroke-width="2"/>
+          <path d="M240 30 L280 16 L310 24 L360 6" fill="none" stroke="#22e39a" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M240 30 L280 56 L320 74 L360 88" fill="none" stroke="#ff4d63" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="366" y="10" fill="#22e39a" font-size="11" font-family="JetBrains Mono">A</text>
+          <text x="366" y="92" fill="#ff4d63" font-size="11" font-family="JetBrains Mono">B</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEED -->
+<section>
+  <div class="wrap feed-wrap">
+    <div class="reveal">
+      <div class="kicker">03 · Радио с пит-уолла</div>
+      <h2>Читается за 2 минуты. Полезно весь день.</h2>
+      <ul class="checklist">
+        <li><span>✓</span><div>Понятные идеи<small>Вход, цели и отмена — без «может, полетит».</small></div></li>
+        <li><span>✓</span><div>Почему именно так<small>Учитесь читать график сами, а не копировать сделки.</small></div></li>
+        <li><span>✓</span><div>План А и план Б<small>Сценарии в обе стороны.</small></div></li>
+        <li><span>✓</span><div>Без навязчивых «VIP»<small>Подписка и чтение бесплатные.</small></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="phone"><div class="phone-in">
+        <div class="tg-head">
+          <div class="mark" style="background:none;padding:0;overflow:hidden"><img src="/avatar.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+          <div><b>МЫСЛИ СПЕКУЛЯНТА</b><small>канал</small></div>
+        </div>
+        <div class="tg-body">
+          <div class="msg" style="animation-delay:.1s"><b class="t">📰 Утро на рынке</b><div class="m">Рынок осторожен. BTC держится над недельной поддержкой, ETH отстаёт. Сегодня смотрим на границы диапазона.</div><div class="meta">08:02</div></div>
+          <div class="msg" style="animation-delay:.3s"><b class="t">🎯 BTC · идея на 4H</b>
+            <div class="mchart"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><line x1="0" y1="18" x2="300" y2="18" stroke="#f7c548" stroke-dasharray="4 4"/><path d="M0 58 L30 52 L55 56 L85 44 L110 48 L140 36 L165 40 L195 28 L220 32 L250 20 L275 22 L300 12" fill="none" stroke="#22e39a" stroke-width="2"/></svg></div>
+            <div class="m">Давит в сопротивление после более высокого минимума.<br><b class="up">А:</b> закрепление выше → ретест → продолжение<br><b class="down">Б:</b> отбой → назад к поддержке</div><div class="meta">12:40</div></div>
+          <div class="msg" style="animation-delay:.5s"><b class="t">🔍 ETH: ключевые уровни</b><div class="m">Поддержка держит в третий раз. Отмена — дневное закрытие ниже. Если будет пила — тянет к середине.</div><div class="meta">17:15</div></div>
+          <div class="msg" style="animation-delay:.7s"><b class="t">✅ Обновление</b><div class="m">Сценарий А отработал. Стоп в безубыток — сначала риск.</div><div class="meta">21:03</div></div>
+        </div>
+      </div></div>
+      <p class="sample">Примеры постов для иллюстрации</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head c reveal">
+      <div class="kicker">04 · Почему этот канал</div>
+      <h2>Меньше шума. Больше ясности.</h2>
+    </div>
+    <div class="compare">
+      <div class="col bad reveal">
+        <h3>Обычные крипто-каналы</h3>
+        <ul>
+          <li><span>✕</span>Десятки постов в день, не уследить</li>
+          <li><span>✕</span>Хайп «x100» без объяснений</li>
+          <li><span>✕</span>Сигналы без стопа и плана Б</li>
+          <li><span>✕</span>Платный «VIP» в каждом посте</li>
+        </ul>
+      </div>
+      <div class="col good reveal">
+        <h3>Мысли Спекулянта</h3>
+        <ul>
+          <li><span>✓</span>Короткие посты на 2 минуты</li>
+          <li><span>✓</span>Каждая идея с объяснением</li>
+          <li><span>✓</span>Уровни, сценарии и отмена</li>
+          <li><span>✓</span>Подписка бесплатная</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<div class="partner">
+  <div class="wrap"><div class="in reveal">
+    <div class="kicker">05 · Партнёр</div>
+    <h2>Торгую на <b>Zoomex</b></h2>
+    <p>Zoomex — официальная криптобиржа-партнёр команды Haas F1. Канал можно читать без регистрации на бирже: уровни работают на любом графике.</p>
+    <a class="btn btn-red js-zx" href="https://zoomex-go.spekylantbitcoin.workers.dev/go/zx-tg?src=mysli-f1-ru" rel="noopener sponsored">Открыть Zoomex ›</a>
+    <small>18+ · Реклама. Ссылка партнёрская: канал получает часть комиссии биржи. Торговля криптовалютой — это риск, можно потерять деньги.</small>
+  </div></div>
+</div>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head c reveal">
+      <div class="kicker">06 · Вопросы</div>
+      <h2>Вопросы</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Это правда бесплатно?</summary><p>Да. Подписка и чтение ничего не стоят — без регистрации и карты.</p></details>
+      <details><summary>Я новичок. Мне подойдёт?</summary><p>Да. В постах простым языком объяснена логика каждой идеи.</p></details>
+      <details><summary>Какие монеты?</summary><p>В основном Bitcoin и Ethereum, иногда альты, если есть понятная идея.</p></details>
+      <details><summary>Нужна какая-то биржа?</summary><p>Нет. Уровни работают на любом графике, которым вы уже пользуетесь.</p></details>
+      <details><summary>Можно отписаться?</summary><p>Конечно, в одно нажатие.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0">
+  <div>
+    <div class="final reveal">
+      <svg class="bgc" style="display:none" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 260 C120 250 180 270 260 230 S400 240 480 200 S620 210 700 160 S840 170 920 110 S1080 100 1200 40" fill="none" stroke="#22e39a" stroke-width="3"/></svg>
+      <div class="kicker">Финиш · подписка бесплатная</div>
+      <h2>Зелёный свет. <span style="color:var(--teal)">Ваш старт.</span></h2>
+      <p>Разбор BTC, ETH и альтов, сценарии и уровни — прямо в Telegram.</p>
+      <a class="btn btn-main js-join" href="https://t.me/+W6sKZNx6eYtlMmNi" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        Подписаться в Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Мысли Спекулянта · Данные рынка: Binance, alternative.me</div>
+    <p class="disc"><b>Предупреждение о риске:</b> материалы канала и этой страницы носят информационный и образовательный характер и не являются финансовой или инвестиционной рекомендацией. Торговля криптовалютой связана с высоким риском, можно потерять часть или все вложенные средства. Прошлые результаты не гарантируют будущих. Уровни на странице рассчитаны автоматически по недавнему диапазону цены, это не рекомендация к сделке. Торгуйте только теми деньгами, потерю которых можете себе позволить. Сайт не связан с Telegram, Meta, Facebook, Instagram и Binance. Zoomex — партнёр канала; это не сайт биржи. Haas F1 — товарный знак его владельца, упоминается только как факт партнёрства биржи.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn btn-main js-join" href="https://t.me/+W6sKZNx6eYtlMmNi" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+    Подписаться бесплатно
+  </a>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  $('yr').textContent = new Date().getFullYear();
+
+  /* Per-country invite links (joins are counted per link in the Cryptonex panel).
+     Button opens the Telegram app directly; Lead fires on the join click (once per visit) so Meta sees it even in the FB in-app browser. */
+  var LINKS = {XX:'W6sKZNx6eYtlMmNi'};
+  var cc = 'XX', inv = LINKS.XX;
+  /* Visitors from videos (?src=tt|ig|yt1|yt2|tw) join through the bot link of the Zoomex panel, tab «Стріми»; ads keep their own link. */
+  var VID = (location.search.match(/[?&]src=(tt|ig|yt1|yt2|tw)(?:&|$)/) || [])[1];
+  if(VID){ LINKS = {XX:'7ygdhOny4almM2Fi'}; inv = LINKS.XX; }
+  function setLinks(){ document.querySelectorAll('.js-join').forEach(function(a){ a.href = 'https://t.me/+' + inv; a.removeAttribute('target'); }); }
+  setLinks();
+  fetch('/cdn-cgi/trace').then(function(r){ return r.text(); }).then(function(t){
+    var m = t.match(/loc=([A-Z]{2})/); if(m){ cc = m[1]; inv = LINKS[cc] || LINKS.XX; setLinks(); }
+  }).catch(function(){});
+  document.querySelectorAll('.js-join').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var opened = false, fell = false, web = 'https://t.me/+' + inv;
+      if(VID && !window._vidSent){ window._vidSent = new Image(); window._vidSent.src = 'https://zoomex-go.spekylantbitcoin.workers.dev/go/video?src=' + VID; }
+      try{ if(window.fbq){
+        fbq('trackCustom','JoinClick',{content_name:'mysli_f1_ru', country:cc});
+        if(!window._leadSent){ window._leadSent = true; fbq('track','Lead',{content_name:'mysli_f1_ru', country:cc}); }
+      } }catch(_){}
+      function onHide(ev){
+        if(opened || fell || (ev && ev.type !== 'pagehide' && document.visibilityState !== 'hidden')) return;
+        opened = true;
+      }
+      document.addEventListener('visibilitychange', onHide);
+      window.addEventListener('pagehide', onHide, {once:true});
+      location.href = 'tg://join?invite=' + inv;
+      setTimeout(function(){ if(!opened){ fell = true; location.href = web; } }, 1800);
+    });
+  });
+
+  (function(){
+    var box=$('startLights'), l=box.querySelectorAll('s'), i=0;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){ box.classList.add('go'); return; }
+    var t=setInterval(function(){ if(i<l.length) l[i++].classList.add('on'); else { clearInterval(t); setTimeout(function(){ box.classList.add('go'); },450); } },380);
+  })();
+  (function(){
+    var v=$('vid'), b=$('vidBtn');
+    /* Cloudflare Pages does not answer Range requests, and Safari on iPhone will not play such a video:
+       download the file first and play it from memory. */
+    var seen=false, started=false;
+    function play(){ if(!v.src) return; var p=v.play(); if(p) p.catch(function(){}); }
+    function loadVid(){
+      if(started) return; started=true;
+      fetch('/video.mp4').then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+        .then(function(bl){ v.src=URL.createObjectURL(new Blob([bl],{type:'video/mp4'})); })
+        .catch(function(){ v.src='/video.mp4'; })
+        .then(function(){ v.load(); if(seen) play(); });
+    }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) loadVid(); }); },{rootMargin:'400px'}).observe(v);
+    new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen) play(); else v.pause(); }); },{threshold:.35}).observe(v);
+    function tgl(){ loadVid(); if(v.muted){ v.muted=false; if(v.src) v.currentTime=0; play(); b.textContent='Выключить звук'; } else { v.muted=true; b.textContent='Включить звук'; } }
+    b.addEventListener('click',tgl); v.addEventListener('click',tgl);
+  })();
+  document.querySelectorAll('.js-tw').forEach(function(a){ a.addEventListener('click', function(){ try{ window.fbq && fbq('trackCustom','TwitchClick',{content_name:'mysli_f1_ru'}); }catch(_){} }); });
+  document.querySelectorAll('.js-zx').forEach(function(a){ a.addEventListener('click', function(){ try{ window.fbq && fbq('trackCustom','ZoomexClick',{content_name:'mysli_f1_ru'}); }catch(_){} }); });
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  document.querySelectorAll('.lang a').forEach(function(a){ a.href = a.getAttribute('href') + location.search; });
+  var sticky = $('sticky');
+  window.addEventListener('scroll', function(){ sticky.classList.toggle('show', window.scrollY > 700); },{passive:true});
+
+  /* ---------- formatting ---------- */
+  function fmt(n){
+    if(n == null || isNaN(n)) return '—';
+    return n >= 1000 ? n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+         : n >= 1 ? n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3})
+         : n.toLocaleString('en-US',{maximumFractionDigits:5});
+  }
+  function big(n){
+    if(!n) return '—';
+    if(n >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+    if(n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  /* ---------- ticker strip ---------- */
+  var API = 'https://data-api.binance.vision/api/v3';
+  var syms = ['BTC','ETH','SOL','BNB','XRP','DOGE','ADA','LINK','AVAX','TON'];
+  function renderTicker(map){
+    var html = syms.map(function(s){
+      var d = map && map[s+'USDT'];
+      if(!d) return '<span class="tk"><b>'+s+'/USDT</b></span>';
+      var ch = +d.priceChangePercent, cls = ch >= 0 ? 'up' : 'down';
+      return '<span class="tk"><b>'+s+'</b>$'+fmt(+d.lastPrice)+' <span class="'+cls+'">'+(ch>=0?'▲':'▼')+Math.abs(ch).toFixed(2)+'%</span></span>';
+    }).join('');
+    $('ticker').innerHTML = html + html;
+  }
+  renderTicker(null);
+  fetch(API + '/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(syms.map(function(s){return s+'USDT';}))))
+    .then(function(r){ return r.json(); })
+    .then(function(arr){ var m={}; arr.forEach(function(d){ m[d.symbol]=d; }); renderTicker(m); })
+    .catch(function(){});
+
+  /* ---------- Fear & Greed ---------- */
+  fetch('https://api.alternative.me/fng/?limit=1')
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var d = j.data[0], v = +d.value;
+      $('fngVal').textContent = v;
+      $('fngLbl').textContent = ({'Extreme Fear':'Сильный страх','Fear':'Страх','Neutral':'Нейтрально','Greed':'Жадность','Extreme Greed':'Сильная жадность'})[d.value_classification] || d.value_classification;
+      $('fngVal').style.color = v < 30 ? 'var(--red)' : v < 55 ? 'var(--gold)' : 'var(--green)';
+      setTimeout(function(){ $('needle').style.transform = 'rotate(' + (-90 + v*1.8) + 'deg)'; }, 300);
+    })
+    .catch(function(){ $('fngBox').style.display='none'; });
+
+  /* ---------- live chart ---------- */
+  if(!window.LightweightCharts){ $('chartMsg').textContent = 'График недоступен'; return; }
+
+  var sym = 'BTCUSDT', tf = '1h', ws = null, lines = [], lastPx = null, loadId = 0;
+  var cgIds = {BTCUSDT:'bitcoin', ETHUSDT:'ethereum'};
+
+  var chart = LightweightCharts.createChart($('chart'), {
+    autoSize: true,
+    layout: { background:{type:'solid',color:'transparent'}, textColor:'#8693a5', fontFamily:'JetBrains Mono', fontSize:11 },
+    grid: { vertLines:{color:'rgba(27,36,48,.55)'}, horzLines:{color:'rgba(27,36,48,.55)'} },
+    rightPriceScale: { borderColor:'#1b2430', scaleMargins:{top:.12,bottom:.22} },
+    timeScale: { borderColor:'#1b2430', timeVisible:true, secondsVisible:false, rightOffset:6 },
+    crosshair: { mode:0, vertLine:{color:'#3a475b',labelBackgroundColor:'#121925'}, horzLine:{color:'#3a475b',labelBackgroundColor:'#121925'} },
+    handleScroll: { vertTouchDrag:false }
+  });
+  var candles = chart.addCandlestickSeries({
+    upColor:'#22e39a', downColor:'#ff4d63', borderVisible:false, wickUpColor:'#22e39a', wickDownColor:'#ff4d63'
+  });
+  var vol = chart.addHistogramSeries({ priceFormat:{type:'volume'}, priceScaleId:'vol', lastValueVisible:false, priceLineVisible:false });
+  chart.priceScale('vol').applyOptions({ scaleMargins:{top:.82,bottom:0} });
+  var ema = chart.addLineSeries({ color:'rgba(76,141,255,.9)', lineWidth:2, lastValueVisible:false, priceLineVisible:false, crosshairMarkerVisible:false });
+
+  function calcEma(data, p){
+    var k = 2/(p+1), out = [], prev;
+    data.forEach(function(c,i){ prev = i === 0 ? c.close : c.close*k + prev*(1-k); if(i >= p) out.push({time:c.time, value:prev}); });
+    return out;
+  }
+
+  function setLevels(data){
+    lines.forEach(function(l){ candles.removePriceLine(l); }); lines = [];
+    var recent = data.slice(-120);
+    var hi = Math.max.apply(null, recent.map(function(c){return c.high;}));
+    var lo = Math.min.apply(null, recent.map(function(c){return c.low;}));
+    var mid = (hi+lo)/2;
+    lines.push(candles.createPriceLine({price:hi, color:'#f7c548', lineWidth:1, lineStyle:2, axisLabelVisible:true, title:'Сопротивление'}));
+    lines.push(candles.createPriceLine({price:mid, color:'#4c8dff', lineWidth:1, lineStyle:1, axisLabelVisible:false, title:'Середина'}));
+    lines.push(candles.createPriceLine({price:lo, color:'#22e39a', lineWidth:1, lineStyle:2, axisLabelVisible:true, title:'Поддержка'}));
+    $('lvR').textContent = fmt(hi); $('lvM').textContent = fmt(mid); $('lvS').textContent = fmt(lo);
+    $('lvTf').textContent = tf.toUpperCase();
+    var e = calcEma(data, 50), last = data[data.length-1].close;
+    if(e.length){
+      var up = last > e[e.length-1].value;
+      $('sTrend').innerHTML = up ? '<span class="up">▲ Выше EMA50</span>' : '<span class="down">▼ Ниже EMA50</span>';
+    }
+    return e;
+  }
+
+  function setPrice(p){
+    var el = $('qPx');
+    el.textContent = fmt(p);
+    if(lastPx != null && p !== lastPx){
+      el.classList.remove('flash-up','flash-down'); void el.offsetWidth;
+      el.classList.add(p > lastPx ? 'flash-up' : 'flash-down');
+      setTimeout(function(){ el.classList.remove('flash-up','flash-down'); }, 600);
+    }
+    lastPx = p;
+    document.title = (sym === 'BTCUSDT' ? 'BTC ' : 'ETH ') + fmt(p) + ' · Мысли Спекулянта';
+  }
+
+  function loadStats(){
+    fetch(API + '/ticker/24hr?symbol=' + sym).then(function(r){ return r.json(); }).then(function(d){
+      var ch = +d.priceChangePercent, c = $('qChg');
+      c.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%  24h';
+      c.className = 'chg ' + (ch >= 0 ? 'up' : 'down');
+      $('sHi').textContent = fmt(+d.highPrice);
+      $('sLo').textContent = fmt(+d.lowPrice);
+      $('sVol').textContent = big(+d.quoteVolume);
+    }).catch(function(){});
+  }
+
+  function live(){
+    try{
+      ws = new WebSocket('wss://data-stream.binance.vision/ws/' + sym.toLowerCase() + '@kline_' + tf);
+      ws.onmessage = function(ev){
+        var k = JSON.parse(ev.data).k; if(!k) return;
+        var c = {time:k.t/1000, open:+k.o, high:+k.h, low:+k.l, close:+k.c};
+        candles.update(c);
+        vol.update({time:c.time, value:+k.v, color: c.close >= c.open ? 'rgba(34,227,154,.28)' : 'rgba(255,77,99,.28)'});
+        setPrice(c.close);
+      };
+    }catch(e){}
+  }
+
+  function fallback(id){
+    var days = tf === '1d' ? 180 : tf === '4h' ? 30 : tf === '1h' ? 7 : 1;
+    return fetch('https://api.coingecko.com/api/v3/coins/' + cgIds[sym] + '/ohlc?vs_currency=usd&days=' + days)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(id !== loadId) return;
+        var data = d.map(function(k){ return {time:k[0]/1000, open:k[1], high:k[2], low:k[3], close:k[4]}; });
+        candles.setData(data); vol.setData([]); ema.setData(calcEma(data,50)); setLevels(data);
+        setPrice(data[data.length-1].close); chart.timeScale().fitContent();
+        $('chartMsg').style.display = 'none';
+      });
+  }
+
+
+  function noData(id){
+    if(id !== loadId) return;
+    $('chartMsg').style.display = 'grid'; $('chartMsg').textContent = 'Данные рынка временно недоступны';
+    document.querySelector('.live').style.display = 'none';
+  }
+
+  function load(){
+    var id = ++loadId;
+    if(ws){ ws.onmessage = null; try{ ws.close(); }catch(e){} ws = null; }
+    lastPx = null;
+    $('chartMsg').style.display = 'grid'; $('chartMsg').textContent = 'Загружаем данные рынка…';
+    $('qSym').textContent = sym.replace('USDT',' / USDT');
+    fetch(API + '/klines?symbol=' + sym + '&interval=' + tf + '&limit=300')
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        if(id !== loadId) return;
+        var data = d.map(function(k){ return {time:k[0]/1000, open:+k[1], high:+k[2], low:+k[3], close:+k[4]}; });
+        candles.setData(data);
+        vol.setData(d.map(function(k){ return {time:k[0]/1000, value:+k[5], color: +k[4] >= +k[1] ? 'rgba(34,227,154,.28)' : 'rgba(255,77,99,.28)'}; }));
+        ema.setData(setLevels(data));
+        setPrice(data[data.length-1].close);
+        chart.timeScale().setVisibleLogicalRange({from:data.length-120, to:data.length+6});
+        $('chartMsg').style.display = 'none';
+        live();
+      })
+      .catch(function(){ fallback(id).catch(function(){ noData(id); }); });
+    loadStats();
+  }
+
+  function seg(id, attr, cb){
+    $(id).addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      $(id).querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cb(b.dataset[attr]); load();
+    });
+  }
+  seg('coinSeg','sym', function(v){ sym = v; });
+  seg('tfSeg','tf', function(v){ tf = v; });
+
+  load();
+  setInterval(loadStats, 30000);
+})();
+</script>
+</body>
+</html>
